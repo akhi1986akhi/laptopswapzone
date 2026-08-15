@@ -1,4 +1,4 @@
-// components/Footer.js
+"use client";
 export default function Footer() {
   return (
     <footer className="bg-[#0A0E17] text-[#F5F7FA] border-t border-[#232838]">

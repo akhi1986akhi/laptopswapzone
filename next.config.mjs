@@ -5,6 +5,9 @@ const nextConfig = {
       { source: '/contact', destination: '/support', permanent: true },
     ];
   },
+  experimental: {
+    cacheComponents: true,
+  },
 };
 
 export default nextConfig;
