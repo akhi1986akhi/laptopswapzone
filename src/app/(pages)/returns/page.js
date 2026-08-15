@@ -1,5 +1,9 @@
 import PolicyHeader from '@/components/policy/PolicyHeader';
 
+// TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const timeline = [
   { code: "01", title: "Request a return", description: "Within 30 days of delivery, start a return from your order page or contact support with your order ID." },
   { code: "02", title: "Ship it back", description: "We email a prepaid return label — box it up and drop it at any courier point, no cost to you." },

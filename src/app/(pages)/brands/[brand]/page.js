@@ -6,6 +6,10 @@ import BrandFAQ from '@/components/brands/BrandFAQ';
 import BrandProductGrid from '@/components/brands/BrandProductGrid';
 import { getBrandData } from '@/lib/brandsData';
 
+// TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const ALL_PRODUCTS = [
   { id: 1, sku: "SKU/001", image: '/image/product/p1.jfif', title: 'HP Pavilion 15', brand: 'HP', price: 250, grade: 'B', ram: '8GB' },
   { id: 2, sku: "SKU/002", image: '/image/product/p3.webp', title: 'Dell Inspiron 14', brand: 'Dell', price: 300, grade: 'A', ram: '16GB' },

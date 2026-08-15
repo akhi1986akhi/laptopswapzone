@@ -1,5 +1,9 @@
 import PolicyHeader from '@/components/policy/PolicyHeader';
 
+// TODO: Cache Components adoption. Refactor this route so this opt-out can be removed.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const speeds = [
   { code: "STD", title: "Standard", eta: "3-5 business days", price: "Free on orders $50+", accent: "#4C8DFF" },
   { code: "EXP", title: "Express", eta: "1-2 business days", price: "$14.99", accent: "#B4FF39" },

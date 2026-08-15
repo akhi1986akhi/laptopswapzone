@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 
 const COOKIE_NAME = process.env.SESSION_COOKIE_NAME || 'tl_session';
 
-export function middleware(request) {
+export function proxy(request) {
   const { pathname } = request.nextUrl;
 
   if (!pathname.startsWith('/dashboard')) return NextResponse.next();
