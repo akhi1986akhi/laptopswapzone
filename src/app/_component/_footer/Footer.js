@@ -1,5 +1,11 @@
 "use client";
+import { useState, useEffect } from "react";
 export default function Footer() {
+  const [year, setYear] = useState(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
   return (
     <footer className="bg-[#0A0E17] text-[#F5F7FA] border-t border-[#232838]">
       {/* Main footer */}
@@ -124,7 +130,7 @@ export default function Footer() {
       <div className="bg-[#060810] border-t border-[#232838]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="font-mono text-[11px] tracking-[0.05em] text-[#5A6178]">
-            © {new Date().getFullYear()} TECHLAPTOPS. ALL RIGHTS RESERVED.
+           © {year ?? ""} TECHLAPTOPS. ALL RIGHTS RESERVED.
           </p>
           <div className="flex gap-6">
             <a href="/payment" className="font-mono text-[11px] tracking-[0.05em] text-[#5A6178] hover:text-[#4C8DFF] transition-colors duration-200">

@@ -1,4 +1,3 @@
-// components/deals/FlashDealBanner.js
 "use client";
 import React, { useState, useEffect } from 'react';
 
@@ -12,16 +11,25 @@ function getTimeLeft(targetDate) {
 }
 
 export default function FlashDealBanner() {
-  // Deals reset at midnight — replace with a real deal-end timestamp from your backend
-  const [targetDate] = useState(() => {
-    const midnight = new Date();
-    midnight.setHours(24, 0, 0, 0);
-    return midnight;
-  });
-  const [timeLeft, setTimeLeft] = useState(() => getTimeLeft(targetDate));
+  const [targetDate, setTargetDate] = useState(null);
+  const [timeLeft, setTimeLeft] = useState({ hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    const interval = setInterval(() => setTimeLeft(getTimeLeft(targetDate)), 1000);
+    // Deals reset at midnight — replace with a real deal-end timestamp from your backend
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    setTargetDate(midnight);
+  }, []);
+
+  useEffect(() => {
+    if (!targetDate) return;
+
+    setTimeLeft(getTimeLeft(targetDate));
+
+    const interval = setInterval(() => {
+      setTimeLeft(getTimeLeft(targetDate));
+    }, 1000);
+
     return () => clearInterval(interval);
   }, [targetDate]);
 
