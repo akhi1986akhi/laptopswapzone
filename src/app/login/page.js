@@ -1,9 +1,8 @@
-// app/login/page.js
 "use client";
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -28,8 +27,7 @@ export default function LoginPage() {
         return;
       }
 
-      // src/app/login/page.js — sirf ye ek line change hui
-      const redirectTo = searchParams.get('redirect') || '/dashboard'; // roleHome object hata diya
+      const redirectTo = searchParams.get('redirect') || '/dashboard';
       router.push(redirectTo);
       router.refresh();
     } catch {
@@ -90,5 +88,13 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }
